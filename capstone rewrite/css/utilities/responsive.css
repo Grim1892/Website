@@ -1,0 +1,131 @@
+@media (max-width: 900px) {
+  .socials-dock {
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .dock-item {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 800px) {
+  :root {
+    --home-seam: 60%;
+    --open-middle-top: 338px;
+    --open-middle-bottom: 198px;
+  }
+
+  .layout {
+    height: calc(100vh - 2rem);
+    max-height: 980px;
+  }
+
+  .top-card {
+    padding: 1.5rem;
+  }
+
+  .bottom-card {
+    min-height: 240px;
+    padding: 1rem 1.15rem;
+  }
+
+  .profile-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .music-bar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .music-progress,
+  .music-volume {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .bottom-card {
+    min-height: 230px;
+  }
+
+  .socials-dock {
+    gap: 0.55rem;
+  }
+
+  .dock-item {
+    width: 50px;
+    height: 50px;
+  }
+
+  .social-logo {
+    font-size: 1.18rem;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --home-seam: 56%;
+    --open-middle-top: 350px;
+    --open-middle-bottom: 300px;
+  }
+
+  body {
+    overflow-y: auto;
+  }
+
+  .page {
+    padding: 0.75rem;
+  }
+
+  .layout {
+    height: auto;
+    min-height: 1000px;
+    max-height: none;
+    margin-top: 50px;
+  }
+
+  .top-card {
+    padding: 1.25rem;
+  }
+
+  .bottom-card {
+    min-height: 300px;
+    padding: 1rem 1.25rem;
+  }
+
+  .name {
+    font-size: 2.2rem;
+  }
+
+  .settings-dock {
+    top: 0.85rem;
+    left: 0.85rem;
+  }
+
+  .settings-trigger {
+    padding: 0.72rem 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .settings-panel {
+    width: min(220px, calc(100vw - 1.7rem));
+  }
+
+  .intro-letter {
+    font-size: 108px;
+    stroke-width: 2.2;
+  }
+
+  .intro-dot {
+    font-size: 90px;
+  }
+}
