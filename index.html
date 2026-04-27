@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capstone</title>
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="./css/main.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="intro-active">
+    <div
+      class="intro-screen"
+      id="introScreen"
+      role="button"
+      tabindex="0"
+      aria-label="Enter site and start music"
+    >
+      <div class="intro-screen-inner">
+        <span class="intro-screen-kicker">click to enter</span>
+
+        <svg class="intro-signature" viewBox="0 0 700 180" role="img" aria-label="D.N.F">
+          <text x="20" y="128" class="intro-letter intro-letter-d">D</text>
+          <text x="165" y="128" class="intro-letter intro-dot intro-dot-1">.</text>
+          <text x="235" y="128" class="intro-letter intro-letter-n">N</text>
+          <text x="415" y="128" class="intro-letter intro-dot intro-dot-2">.</text>
+          <text x="485" y="128" class="intro-letter intro-letter-f">F</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="settings-dock" aria-label="Site settings">
+      <button class="settings-trigger" type="button" aria-haspopup="true">
+        <i class="fa-solid fa-sliders"></i>
+        <span>Settings</span>
+      </button>
+
+      <div class="settings-panel">
+        <label class="settings-item" for="reduceMotionToggle">
+          <span class="settings-label">Reduce motion</span>
+          <span class="settings-switch">
+            <input class="settings-checkbox" type="checkbox" id="reduceMotionToggle" />
+            <span class="settings-slider" aria-hidden="true"></span>
+          </span>
+        </label>
+
+        <label class="settings-item" for="lightModeToggle">
+          <span class="settings-label">Light mode</span>
+          <span class="settings-switch">
+            <input class="settings-checkbox" type="checkbox" id="lightModeToggle" />
+            <span class="settings-slider" aria-hidden="true"></span>
+          </span>
+        </label>
+      </div>
+    </div>
+    <div
+      class="command-palette"
+      id="commandPalette"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="commandPaletteTitle"
+    >
+      <div class="command-palette__panel">
+        <div class="command-palette__top">
+          <div>
+            <p class="command-palette__eyebrow">Command Center</p>
+            <h2 id="commandPaletteTitle">Where to?</h2>
+          </div>
+        
+          <kbd>Esc</kbd>
+        </div>
+      
+        <label class="command-palette__search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        
+          <input
+            id="commandPaletteInput"
+            type="text"
+            placeholder="Search commands..."
+            autocomplete="off"
+          />
+        </label>
+      
+        <div class="command-palette__list" id="commandPaletteList">
+          <button
+            class="command-palette__option"
+            type="button"
+            data-command="home"
+            data-hotkey="1"
+            data-keywords="main start landing"
+          >
+            <span>
+              <strong>Go to Home</strong>
+              <small>Return to the main card view</small>
+            </span>
+            <kbd class="command-palette__hotkey">1</kbd>
+          </button>
+        
+          <button
+            class="command-palette__option"
+            type="button"
+            data-command="about"
+            data-hotkey="2"
+            data-keywords="bio profile me"
+          >
+            <span>
+              <strong>Go to About</strong>
+              <small>Open the about panel</small>
+            </span>
+            <kbd class="command-palette__hotkey">2</kbd>
+          </button>
+        
+          <button
+            class="command-palette__option"
+            type="button"
+            data-command="projects"
+            data-hotkey="3"
+            data-keywords="work portfolio case files"
+          >
+            <span>
+              <strong>Go to Projects</strong>
+              <small>View project case files</small>
+            </span>
+            <kbd class="command-palette__hotkey">3</kbd>
+          </button>
+        
+          <button
+            class="command-palette__option"
+            type="button"
+            data-command="contact"
+            data-hotkey="4"
+            data-keywords="email message form"
+          >
+            <span>
+              <strong>Go to Contact</strong>
+              <small>Open the contact form</small>
+            </span>
+            <kbd class="command-palette__hotkey">4</kbd>
+          </button>
+        
+          <button
+            class="command-palette__option"
+            type="button"
+            data-command="music"
+            data-hotkey="M"
+            data-keywords="audio song play pause"
+          >
+            <span>
+              <strong>Toggle Music</strong>
+              <small>Play or pause the background track</small>
+            </span>
+            <kbd class="command-palette__hotkey">M</kbd>
+          </button>
+        
+          <button
+            class="command-palette__option"
+            type="button"
+            data-command="light"
+            data-hotkey="L"
+            data-keywords="theme bright mode"
+          >
+            <span>
+              <strong>Toggle Light Mode</strong>
+              <small>Switch the site theme</small>
+            </span>
+            <kbd class="command-palette__hotkey">L</kbd>
+          </button>
+        
+          <button
+            class="command-palette__option"
+            type="button"
+            data-command="motion"
+            data-hotkey="R"
+            data-keywords="reduce animation accessibility motion effects"
+          >
+            <span>
+              <strong>Toggle Reduce Motion</strong>
+              <small>Turn motion effects on or off</small>
+            </span>
+            <kbd class="command-palette__hotkey">R</kbd>
+          </button>
+        </div>
+      
+        <p class="command-palette__empty" id="commandPaletteEmpty" hidden>
+          No commands found.
+        </p>
+      
+        <p class="command-palette__hint">
+          Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>Alt</kbd> + <kbd>K</kbd> to open.
+          Use <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd>
+          <kbd>M</kbd> <kbd>L</kbd> <kbd>R</kbd> for quick actions.
+        </p>
+      </div>
+    </div>
+
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="./assets/background-compressed.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+
+    <main class="page">
+      <section class="layout" id="layout">
+        <div class="card top-card">
+          <div class="profile-top">
+            <div class="profile-text">
+              <h1 class="name">Grim</h1>
+              <p class="status">full-stack dev / ui designer / cool things builder</p>
+            </div>
+
+            <img
+              src="./images/cool cat.jpg"
+              alt="A cool white cat wearing sunglasses"
+              class="profile-image"
+            />
+          </div>
+
+          <nav class="profile-tabs" aria-label="Main navigation">
+            <button class="tab active" data-panel="home" type="button">Home</button>
+            <button class="tab" data-panel="about" type="button">About</button>
+            <button class="tab" data-panel="projects" type="button">Projects</button>
+            <button class="tab" data-panel="contact" type="button">Contact</button>
+          </nav>
+        </div>
+
+        <div class="card middle-card">
+          <div class="middle-scroll">
+            <section class="panel active" id="home"></section>
+
+            <section class="panel" id="about">
+              <h2>About Me</h2>
+
+              <p>
+                Hi I’m Grim, a developer currently focused on becoming a strong full-stack
+                developer. I’m still learning and growing, but I’m already building with a
+                clear direction and putting real time into developing my skills.
+              </p>
+
+              <p>
+                Alongside coding, I also do Blender work. It’s helping me really think about
+                design, visuals, and digital spaces. My goal is to keep leveling up as a
+                full-stack developer while building work that feels modern, immersive, and
+                true to my style.
+              </p>
+
+              <p>
+                Right now, I especially enjoy building webpages and creating experiences that
+                feel visually strong, polished, and intentional. I’m drawn to sites with
+                style, motion, and atmosphere, and I care a lot about how a website feels as
+                much as how it functions.
+              </p>
+            </section>
+
+            <section class="panel" id="projects">
+              <h2>Projects</h2>
+            
+              <div class="project-case-list">
+                <article class="project-case">
+                  <button class="project-case__header" type="button" aria-expanded="false">
+                    <span class="project-case__title-group">
+                      <span class="project-case__eyebrow">File 01</span>
+                      <span class="project-case__title">Grim Portfolio</span>
+                    </span>
+                  
+                    <span class="project-case__meta">In Progress</span>
+                  
+                    <span class="project-case__icon" aria-hidden="true">+</span>
+                  </button>
+                
+                  <div class="project-case__body">
+                    <div class="project-case__content">
+                      <p>
+                        A custom personal portfolio built from scratch with a strong focus
+                        on motion, atmosphere, interaction, and a dark cinematic interface.
+                      </p>
+                    
+                      <div class="project-case__grid">
+                        <div>
+                          <h4>Build Focus</h4>
+                          <ul>
+                            <li>Three-card layout system</li>
+                            <li>Animated panel transitions</li>
+                            <li>Music player and live audio visualizer</li>
+                            <li>Settings for light mode and reduced motion</li>
+                          </ul>
+                        </div>
+                      
+                        <div>
+                          <h4>Tech Stack</h4>
+                          <div class="project-case__tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                          </div>
+                        </div>
+                      </div>
+                    
+                      <div class="project-case__notes">
+                        <p>
+                          <strong>What I learned:</strong> How to organize a larger front-end
+                          project using modular CSS, separate JavaScript modules, reusable
+                          classes, and cleaner project structure.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              
+                <article class="project-case">
+                  <button class="project-case__header" type="button" aria-expanded="false">
+                    <span class="project-case__title-group">
+                      <span class="project-case__eyebrow">File 02</span>
+                      <span class="project-case__title">GA Capstone 01</span>
+                    </span>
+                  
+                    <span class="project-case__meta">In Progress</span>
+                  
+                    <span class="project-case__icon" aria-hidden="true">+</span>
+                  </button>
+                
+                  <div class="project-case__body">
+                    <div class="project-case__content">
+                      <p>
+                        My first General Assembly capstone project, focused on building a
+                        polished front-end experience with strong layout, responsive design,
+                        and clean styling.
+                      </p>
+                    
+                      <div class="project-case__grid">
+                        <div>
+                          <h4>Build Focus</h4>
+                          <ul>
+                            <li>Semantic HTML structure</li>
+                            <li>Responsive page layout</li>
+                            <li>Reusable CSS sections</li>
+                            <li>Professional portfolio presentation</li>
+                          </ul>
+                        </div>
+                      
+                        <div>
+                          <h4>Tech Stack</h4>
+                          <div class="project-case__tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                          </div>
+                        </div>
+                      </div>
+                    
+                      <div class="project-case__notes">
+                        <p>
+                          <strong>What I learned:</strong> How to think through spacing,
+                          visual hierarchy, mobile layout, and how each section of a webpage
+                          supports the full user experience.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              
+                <article class="project-case">
+                  <button class="project-case__header" type="button" aria-expanded="false">
+                    <span class="project-case__title-group">
+                      <span class="project-case__eyebrow">File 03</span>
+                      <span class="project-case__title">Interactive UI Experiments</span>
+                    </span>
+                  
+                    <span class="project-case__meta">Ongoing</span>
+                  
+                    <span class="project-case__icon" aria-hidden="true">+</span>
+                  </button>
+                
+                  <div class="project-case__body">
+                    <div class="project-case__content">
+                      <p>
+                        A collection of smaller front-end concepts built to practice custom
+                        interface design, hover states, transitions, layered visuals, and
+                        immersive page structure.
+                      </p>
+                    
+                      <div class="project-case__grid">
+                        <div>
+                          <h4>Build Focus</h4>
+                          <ul>
+                            <li>Hover effects</li>
+                            <li>Glass-style UI cards</li>
+                            <li>Animated details</li>
+                            <li>Experimental layouts</li>
+                          </ul>
+                        </div>
+                      
+                        <div>
+                          <h4>Tech Stack</h4>
+                          <div class="project-case__tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                          </div>
+                        </div>
+                      </div>
+                    
+                      <div class="project-case__notes">
+                        <p>
+                          <strong>What I learned:</strong> How small UI details can make a
+                          website feel more alive, polished, and intentional without needing
+                          a full framework.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel" id="contact">
+              <h2>Contact</h2>
+              <p class="contact-intro">
+                For collaborations, writing sample requests, producing opportunities, podcast appearances,
+                or general business inquiries, send a message below.
+              </p>
+            
+              <form
+                class="contact-form"
+                action="https://formspree.io/f/mzdykdyk"
+                method="POST"
+              >
+                <div class="contact-grid">
+                  <div class="contact-field">
+                    <label for="firstName">First name</label>
+                    <input
+                      id="firstName"
+                      name="firstName"
+                      type="text"
+                      autocomplete="given-name"
+                      required
+                    />
+                  </div>
+                
+                  <div class="contact-field">
+                    <label for="email">Email</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                </div>
+              
+                <div class="contact-field">
+                  <label for="message">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="7"
+                    placeholder="Write your message here..."
+                    required
+                  ></textarea>
+                </div>
+              
+                <input type="hidden" name="_subject" value="New portfolio inquiry" />
+              
+                <button class="contact-submit" type="submit">Send message</button>
+              </form>
+            </section>
+          </div>
+        </div>
+
+        <div class="card bottom-card">
+          <section class="socials-dock" id="socialsDock" aria-label="Social links">
+            <a
+              href="https://open.spotify.com/user/adamgabits?si=9a7f3494bbe3466a"
+              class="dock-item"
+              data-label="Spotify"
+              aria-label="Spotify"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class="dock-icon-wrap">
+                <i class="fa-brands fa-spotify social-logo"></i>
+              </span>
+            </a>
+
+            <a
+              href="https://vsco.co/grim1892/gallery"
+              class="dock-item"
+              data-label="VSCO"
+              aria-label="VSCO"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class="dock-icon-wrap">
+                <i class="fa-brands fa-vsco social-logo"></i>
+              </span>
+            </a>
+
+            <a href="#youtube" class="dock-item" data-label="YouTube" aria-label="YouTube">
+              <span class="dock-icon-wrap">
+                <i class="fa-brands fa-youtube social-logo"></i>
+              </span>
+            </a>
+
+            <a href="#twitch" class="dock-item" data-label="Twitch" aria-label="Twitch">
+              <span class="dock-icon-wrap">
+                <i class="fa-brands fa-twitch social-logo"></i>
+              </span>
+            </a>
+
+            <a href="#github" class="dock-item" data-label="GitHub" aria-label="GitHub">
+              <span class="dock-icon-wrap">
+                <i class="fa-brands fa-github social-logo"></i>
+              </span>
+            </a>
+
+            <a href="#linkedin" class="dock-item" data-label="LinkedIn" aria-label="LinkedIn">
+              <span class="dock-icon-wrap">
+                <i class="fa-brands fa-linkedin-in social-logo"></i>
+              </span>
+            </a>
+
+            <a href="#discord" class="dock-item" data-label="Discord" aria-label="Discord">
+              <span class="dock-icon-wrap">
+                <i class="fa-brands fa-discord social-logo"></i>
+              </span>
+            </a>
+          </section>
+
+          <div class="music-bar">
+            <div class="music-visualizer" id="musicVisualizer" aria-hidden="true"></div>
+
+            <button class="music-control" id="musicToggle" type="button" aria-label="Play music">
+              <i class="fa-solid fa-play" id="musicIcon"></i>
+            </button>
+
+            <div class="music-meta">
+              <div class="music-title">Yunior Arronte</div>
+
+              <div class="music-time">
+                <span id="currentTime">0:00</span>
+                <span>/</span>
+                <span id="duration">0:00</span>
+              </div>
+            </div>
+
+            <input
+              type="range"
+              class="music-progress"
+              id="musicProgress"
+              min="0"
+              max="100"
+              value="0"
+              step="0.1"
+              aria-label="Song progress"
+            />
+
+            <div class="music-volume">
+              <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+
+              <input
+                type="range"
+                class="music-volume-slider"
+                id="musicVolume"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.35"
+                aria-label="Volume"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <audio id="bgMusic" preload="metadata" loop>
+      <source src="./assets/bensound-moonlightdrive.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
